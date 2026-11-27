@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koya AI | Learn Without Language Barriers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- LANDING PAGE -->
+
+<section class="landing" id="landing">
+
+<nav class="navbar">
+    <div class="logo">Koya<span>AI</span></div>
+
+    <div class="nav-actions">
+        <button class="btn secondary" onclick="showPage('login')">Log In</button>
+        <button class="btn primary" onclick="showPage('signup')">Get Started</button>
+    </div>
+</nav>
+
+<div class="hero">
+
+<div>
+    <span class="badge">✦ Multilingual AI Learning Platform</span>
+
+    <h1>
+        Learn smarter.<br>
+        Think freely.<br>
+        <span>Speak your language.</span>
+    </h1>
+
+    <p>
+        Discover a better way to learn. Understand difficult
+        subjects through your preferred language, explore
+        traditional riddles, and test your knowledge with
+        interactive quizzes.
+    </p>
+
+    <div class="hero-buttons">
+        <button class="btn primary" onclick="showPage('signup')">
+            Start Learning →
+        </button>
+
+        <button class="btn secondary" onclick="showPage('login')">
+            I have an account
+        </button>
+    </div>
+</div>
+
+<div class="preview">
+
+    <div class="preview-label">✦ A sample learning experience</div>
+
+    <div class="chat">
+        <strong>Student</strong>
+        <p>Explain photosynthesis simply.</p>
+    </div>
+
+    <div class="chat answer">
+        <strong>Koya AI Tutor</strong>
+        <p>
+        Photosynthesis is how green plants use sunlight,
+        water and carbon dioxide to make their food.
+        </p>
+    </div>
+
+    <small>Learning made simple. Learning made relatable.</small>
+
+</div>
+
+</div>
+
+<div class="features">
+
+    <div class="feature">
+        <div class="card-icon">🌍</div>
+        <h3>Learn in Your Language</h3>
+        <p>Understand academic concepts through familiar languages and relatable explanations.</p>
+    </div>
+
+    <div class="feature">
+        <div class="card-icon">🧩</div>
+        <h3>Traditional Riddles</h3>
+        <p>Explore cultural riddles that encourage curiosity and critical thinking.</p>
+    </div>
+
+    <div class="feature">
+        <div class="card-icon">🎯</div>
+        <h3>Interactive Quizzes</h3>
+        <p>Practise what you learn and test your knowledge through engaging questions.</p>
+    </div>
+
+</div>
+</section>
+
+<!-- LOGIN -->
+
+<section class="auth" id="login" hidden>
+
+<button class="back" onclick="showPage('landing')">← Back</button>
+
+<h2>Welcome Back</h2>
+<p>Continue your learning journey with Koya AI.</p>
+
+<form onsubmit="loginUser(event)">
+
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="loginEmail" placeholder="you@example.com" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<div class="pw"><input type="password" id="loginPassword" placeholder="Your password" required><button type="button" class="eye" aria-label="Show password" onclick="togglePw('loginPassword',this)">👁</button></div>
+</div>
+
+<button class="btn primary full">Log In →</button>
+
+</form>
+
+<div class="auth-switch">
+New to Koya AI?
+<button onclick="showPage('signup')">Create Account</button>
+</div>
+
+<p id="loginMessage"></p>
+
+</section>
+
+<!-- SIGNUP -->
+
+<section class="auth" id="signup" hidden>
+
+<button class="back" onclick="showPage('landing')">← Back</button>
+
+<h2>Create Account</h2>
+<p>Join Koya AI and start learning in your language.</p>
+
+<form onsubmit="signupUser(event)">
+
+<div class="field">
+<label>Full Name</label>
+<input type="text" id="signupName" placeholder="Your name" required>
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="signupEmail" placeholder="you@example.com" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<div class="pw"><input type="password" id="signupPassword" minlength="6" placeholder="At least 6 characters" required><button type="button" class="eye" aria-label="Show password" onclick="togglePw('signupPassword',this)">👁</button></div>
+</div>
+
+<div class="field">
+<label>Confirm Password</label>
+<div class="pw"><input type="password" id="signupConfirm" minlength="6" placeholder="Re-enter your password" required><button type="button" class="eye" aria-label="Show password" onclick="togglePw('signupConfirm',this)">👁</button></div>
+</div>
+
+<div class="field">
+<label>Preferred Language</label>
+<select id="signupLanguage">
+<option value="English">English</option>
+<option value="Igbo">Igbo</option>
+<option value="Yoruba">Yoruba</option>
+<option value="Hausa">Hausa</option>
+<option value="Pidgin">Pidgin</option>
+</select>
+</div>
+
+<button class="btn primary full">Create Account →</button>
+
+</form>
+
+<div class="auth-switch">
+Already have an account?
+<button onclick="showPage('login')">Log In</button>
+</div>
+
+<p id="signupMessage"></p>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard" id="dashboard" hidden>
+
+<aside class="sidebar">
+
+<div class="logo">Koya<span>AI</span></div>
+
+<div>
+<p>Main Menu</p>
+
+<a class="side-link active" onclick="openSection('overview',this)">⌂ Overview</a>
+<a class="side-link" onclick="openSection('tutor',this)">✦ AI Tutor</a>
+<a class="side-link" onclick="openSection('subjects',this)">▣ Subjects</a>
+<a class="side-link" onclick="openSection('riddles',this)">🧩 Riddles</a>
+<a class="side-link" onclick="openSection('quiz',this)">✎ Quizzes</a>
+</div>
+
+<div>
+<p>Account</p>
+<a class="side-link" onclick="logout()">↪ Log Out</a>
+</div>
+
+</aside>
+
+<main class="main-content">
+
+<div class="dashboard-top">
+<div>
+<h2 id="welcomeName">Welcome back!</h2>
+<p>Ready to discover something new today?</p>
+</div>
+
+<div class="profile">👤 Student</div>
+</div>
+
+<!-- OVERVIEW -->
+
+<div id="overview">
+
+<div class="welcome">
+<h1>Learning has no language barrier. 🌍</h1>
+
+<p>
+Explore subjects, ask questions, solve riddles
+and learn through the language you understand.
+</p>
+
+<button class="btn primary" onclick="openSection('tutor')">
+Explore AI Tutor →
+</button>
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="share-row">
+<button class="btn secondary" onclick="shareReport()">📲 Send progress to parent (WhatsApp)</button>
+<button class="btn secondary" onclick="invite()">🎁 Invite a friend</button>
+</div>
+<div class="premium"><b>⭐ Koya Premium</b> · Offline lessons, exam-prep packs and a family plan (up to 4 learners). <i>Coming soon, with pay-by-airtime/mobile money.</i></div>
+
+<h2 class="section-title">Your Learning Space</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🤖</div>
+<h3>AI Tutor</h3>
+<p>Ask questions and explore difficult academic concepts.</p>
+<button class="text-btn" onclick="openSection('tutor')">Start Learning →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">📚</div>
+<h3>Subjects</h3>
+<p>Explore different school subjects and learning materials.</p>
+<button class="text-btn" onclick="openSection('subjects')">Explore Subjects →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">🧩</div>
+<h3>Traditional Riddles</h3>
+<p>Challenge your mind with interesting cultural riddles.</p>
+<button class="text-btn" onclick="openSection('riddles')">Solve Riddles →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">🎯</div>
+<h3>Practice Quizzes</h3>
+<p>Test your understanding with interactive questions.</p>
+<button class="text-btn" onclick="openSection('quiz')">Take a Quiz →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">🌍</div>
+<h3>My Language</h3>
+<p id="languageDisplay">English</p>
+<button class="text-btn" onclick="openSection('tutor')">Change Language →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">💡</div>
+<h3>Keep Exploring</h3>
+<p>Discover new ideas and improve your knowledge every day.</p>
+<button class="text-btn" onclick="openSection('subjects')">Explore →</button>
+</div>
+
+</div>
+</div>
+
+<!-- AI TUTOR -->
+
+<div id="tutor" hidden>
+
+<h2 class="section-title">✦ Your AI Learning Tutor</h2>
+
+<p style="color:var(--muted);line-height:1.7">
+Ask a question about any subject and choose your preferred language.
+</p>
+
+<div class="learning-box">
+
+<label>Learning Language</label>
+
+<select id="tutorLanguage">
+<option>English</option>
+<option>Igbo</option>
+<option>Yoruba</option>
+<option>Hausa</option>
+<option>Pidgin</option>
+</select>
+
+<label>Your Question</label>
+
+<input id="tutorQuestion" placeholder="e.g. Explain photosynthesis...">
+
+<button class="btn primary" onclick="askTutor()">Ask Koya AI →</button> <button class="btn secondary" onclick="speak()">🔊 Listen</button>
+
+<div class="response" id="tutorResponse"></div>
+
+</div>
+</div>
+
+<!-- SUBJECTS -->
+<div id="subjects" hidden>
+<div id="pickPane">
+<h2 class="section-title">📚 Select Your Subjects</h2>
+<div class="tabs"><button class="btn primary" id="lvJSS" onclick="setLevel('JSS')">Junior Secondary (JSS)</button><button class="btn secondary" id="lvSS" onclick="setLevel('SS')">Senior Secondary (SS)</button></div>
+<input id="subjSearch" class="search" placeholder="🔍 Search subjects…" oninput="renderPicker()">
+<div class="grid" id="subjectGrid"></div>
+<div class="pickbar"><span id="pickCount">0 selected</span><button class="btn primary" id="pickGo" onclick="goTopics()" disabled>Continue →</button></div>
+</div>
+<div id="topicPane" hidden>
+<button class="back" onclick="backToPicker()">← Change subjects</button>
+<h2 class="section-title" id="topicTitle"></h2>
+<div id="pickedChips"></div>
+<div class="grid" id="topicGrid"></div>
+<div class="riddle" id="lesson" hidden></div>
+</div>
+</div>
+
+<!-- RIDDLES -->
+<div id="riddles" hidden>
+<h2 class="section-title">🧩 Traditional Riddles</h2>
+<div class="riddle" id="riddleBox"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" hidden>
+<h2 class="section-title">🎯 Quizzes &amp; Exam Prep</h2>
+<div class="learning-box"><label>Choose a set</label>
+<select id="quizSet" onchange="startQuiz()"><option>Biology</option><option>Maths</option><option>English</option><option>Exam Prep (WAEC/JAMB style)</option></select></div>
+<div class="riddle" id="quizBox"></div>
+</div>
+
+</main>
+</section>
+
+</div>
+
+<script src="script2.js"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
